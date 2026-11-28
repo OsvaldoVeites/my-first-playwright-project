@@ -1,21 +1,55 @@
 
 import { test, expect } from '@playwright/test';
+import { LoginPage } from '../pages/LoginPage';
+import { testData } from '../data';
 
-test('user can log in', async ({ page }) => {
-  await page.goto('https://lab.becomeqa.com');
+test('user can log in successfully', async ({ page }) => {
+  const loginPage = new LoginPage(page);
 
-  await page.getByRole('button', { name: 'Login' }).click();
+  await loginPage.open();
 
-  await page.getByLabel('Username').fill('admin@becomeqa.com');
-  await page.getByLabel('Password').fill('testpass123');
+  await loginPage.login(
+    testData.validUser.username,
+    testData.validUser.password
+  );
 
-  await page.locator('#login-modal-overlay')
-    .getByRole('button', { name: 'Login' }).click();
+  await page.getByText('My Account').click();
 
-  // Debug
-  console.log('URL actual:', page.url());
-  console.log('Texto de la página:', await page.locator('body').innerText());
+  await expect(page).toHaveURL(/my-account/);
+  await expect(page.getByText('Congratz, you are logged in!')).toBeVisible();
+  await expect(page.getByText('Welcome back, admin@becomeqa.com')).toBeVisible();
+  await expect(page.getByText('Log Out')).toBeVisible();
+});
 
-  // Verify successful login
-  await expect(page.getByText('Track your Travel')).toBeVisible();
+
+test('user cannot log in with invalid credentials', async ({ page }) => {
+  const loginPage = new LoginPage(page);
+
+  await loginPage.open();
+
+  await loginPage.login(
+    testData.invalidUser.username,
+    testData.invalidUser.password
+  );
+
+  await expect(page).not.toHaveURL(/my-account/);
+
+  await expect(
+    page.getByText('Welcome back, wrong@email.com')
+  ).not.toBeVisible();
+
+  await expect(
+    page.getByText('Log Out')
+  ).not.toBeVisible();
+});
+ 
+
+test('user cannot log in with empty credentials', async ({ page }) => {
+  const loginPage = new LoginPage(page);
+
+  await loginPage.open();
+  await loginPage.submitEmptyLogin();
+
+  await expect(page.getByText('Username is required')).toBeVisible();
+  await expect(page.getByText('Password is required')).toBeVisible();
 });
