@@ -49,7 +49,20 @@ test('user cannot log in with empty credentials', async ({ page }) => {
 
   await loginPage.open();
   await loginPage.submitEmptyLogin();
-
-  await expect(page.getByText('Username is required')).toBeVisible();
-  await expect(page.getByText('Password is required')).toBeVisible();
+  await loginPage.expectEmptyFieldErrors();
 });
+
+for (const scenario of testData.loginScenarios) {
+  test(`login fails with ${scenario.description}`, async ({ page }) => {
+    const loginPage = new LoginPage(page);
+
+    await loginPage.open();
+
+    await loginPage.login(
+      scenario.username,
+      scenario.password
+    );
+
+    await expect(page.getByText('Log Out')).not.toBeVisible();
+  });
+ }

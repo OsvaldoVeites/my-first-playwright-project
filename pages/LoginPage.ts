@@ -7,6 +7,8 @@ export class LoginPage {
   readonly usernameInput: Locator;
   readonly passwordInput: Locator;
   readonly submitButton: Locator;
+  readonly usernameError: Locator;
+  readonly passwordError: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -15,6 +17,8 @@ export class LoginPage {
     this.passwordInput = page.getByLabel('Password');
     this.submitButton = page.locator('#login-modal-overlay')
       .getByRole('button', { name: 'Login' });
+    this.usernameError = page.getByText('Username is required');
+    this.passwordError = page.getByText('Password is required');
   }
 
   async open() {
@@ -30,5 +34,9 @@ export class LoginPage {
  async submitEmptyLogin() {
   await this.loginButton.click();
   await this.submitButton.click();
+ }
+ async expectEmptyFieldErrors() {
+  await this.usernameError.waitFor({ state: 'visible' });
+  await this.passwordError.waitFor({ state: 'visible' });
  }
 }
