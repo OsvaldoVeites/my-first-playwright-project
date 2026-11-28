@@ -1,86 +1,125 @@
-# Playwright UI Automation Project
+PLAYWRIGHT AUTOMATION TESTING PROJECT
+====================================
 
-## About the Project
+ABOUT THE PROJECT
+-----------------
 
-This repository contains my practical exercises and UI automation tests using Playwright with TypeScript.
+This project contains an automated testing suite developed with Playwright and TypeScript, using QA Test Automation Laboratory as the testing environment.
 
-The project is part of my journey toward becoming a QA Automation Engineer.
+The main objective is to practice UI automation, validate application behavior, and apply QA automation best practices.
 
-## Technologies
+TECHNOLOGIES
+------------
 
 - Playwright
 - TypeScript
 - Node.js
-- Git and GitHub
+- Git
+- GitHub
+- Page Object Model (POM)
 
-## Test Environment
+PROJECT STRUCTURE
+-----------------
 
-Website: https://lab.becomeqa.com
-
-## Current Test Cases
-
-| Test Case | Description | Status |
-|---|---|---|
-| User can log in | Practice login modal interactions and page visibility assertions | In progress |
-
-## Project Structure
-
-```text
 my_first_playwright_test/
-├── tests/
-│   └── login.spec.ts
-├── playwright.config.ts
-├── package.json
-├── package-lock.json
-├── .gitignore
-└── README.md
-```
+|
+|-- pages/
+|   |-- LoginPage.ts
+|
+|-- tests/
+|   |-- login.spec.ts
+|   |-- check-page.spec.ts
+|
+|-- data.ts
+|-- playwright.config.ts
+|-- package.json
+|-- README.md
 
-## How to Run the Tests
+AUTOMATED TEST CASES
+--------------------
+
+The current test suite contains 10 automated test executions, all passing in Chromium.
+
+1. Login with valid credentials - Positive
+2. Login with invalid credentials - Negative
+3. Login with nonexistent user - Negative
+4. Login with empty credentials - Negative
+5. Open and close Login form - UI
+6. Navigate to Home page - Navigation
+7. Verify main Home page elements - UI
+8. Invalid username scenario - Data-driven
+9. Invalid password scenario - Data-driven
+10. Invalid username and password scenario - Data-driven
+
+TESTING APPROACH
+----------------
+
+- Page Object Model (POM): Separates page elements and actions from test logic.
+- Data-Driven Testing: Uses external test data to execute multiple login scenarios.
+- Positive and Negative Testing: Validates successful and unsuccessful login attempts.
+- UI Validation: Checks visibility and behavior of interface elements.
+- Assertions: Uses Playwright expect() to verify application behavior.
+
+INSTALLATION
+------------
+
+Clone the repository:
+
+git clone https://github.com/OsvaldoVeites/my-first-playwright-project.git
+
+Navigate to the project folder:
+
+cd my_first_playwright_test
 
 Install dependencies:
 
-```bash
 npm install
-```
 
 Install Playwright browsers:
 
-```bash
 npx playwright install
-```
 
-Run tests:
+RUNNING TESTS
+-------------
 
-```bash
-npx playwright test
-```
+Run all tests in Chromium:
 
-Run tests with browser visible:
+npx playwright test --project=chromium
 
-```bash
-npx playwright test --headed
-```
+Run a specific test file:
 
-View HTML report:
+npx playwright test tests/login.spec.ts --project=chromium
 
-```bash
+Open the HTML report:
+
 npx playwright show-report
-```
 
-## Learning Objectives
+PROJECT STATUS
+--------------
 
-- Understand Playwright fundamentals.
-- Work with locators and web elements.
-- Automate user interactions.
-- Practice assertions and validations.
-- Execute and debug automated tests.
-- Apply QA testing principles.
+Current progress:
 
-## Author
+- 10 automated test executions passing.
+- Login functionality covered.
+- Home page navigation and UI validation covered.
+- Page Object Model implemented.
+- Data-driven testing implemented.
+
+NEXT STEPS
+----------
+
+- Expand form validation test coverage.
+- Add more UI automation scenarios.
+- Improve test organization and maintainability.
+
+AUTHOR
+------
 
 Osvaldo Veites
+QA Engineer | Test Automation
 
-QA Engineer | Functional Testing | API Testing | Test Automation
+GitHub:
+https://github.com/OsvaldoVeites
 
-GitHub: [OsvaldoVeites](https://github.com/OsvaldoVeites)
+Project repository:
+https://github.com/OsvaldoVeites/my-first-playwright-project
