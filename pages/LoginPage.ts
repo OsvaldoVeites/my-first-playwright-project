@@ -9,6 +9,8 @@ export class LoginPage {
   readonly submitButton: Locator;
   readonly usernameError: Locator;
   readonly passwordError: Locator;
+  readonly loginModal: Locator;
+  readonly closeLoginButton: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -19,6 +21,8 @@ export class LoginPage {
       .getByRole('button', { name: 'Login' });
     this.usernameError = page.getByText('Username is required');
     this.passwordError = page.getByText('Password is required');
+    this.loginModal = page.locator('#login-modal-overlay');
+    this.closeLoginButton = page.locator('#login-cancel-btn');
   }
 
   async open() {
@@ -38,5 +42,16 @@ export class LoginPage {
  async expectEmptyFieldErrors() {
   await this.usernameError.waitFor({ state: 'visible' });
   await this.passwordError.waitFor({ state: 'visible' });
+ }
+ async closeLogin() {
+  await this.closeLoginButton.click();
+ }
+
+ async expectLoginModalVisible() {
+  await this.loginModal.waitFor({ state: 'visible' });
+ }
+
+ async expectLoginModalHidden() {
+  await this.loginModal.waitFor({ state: 'hidden' });
  }
 }

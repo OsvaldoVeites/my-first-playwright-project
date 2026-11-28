@@ -65,4 +65,44 @@ for (const scenario of testData.loginScenarios) {
 
     await expect(page.getByText('Log Out')).not.toBeVisible();
   });
- }
+}
+
+test('user can open and close the login form',  async ({ page }) => {
+  const loginPage = new LoginPage(page);
+
+  await loginPage.open();
+
+  // Open login modal
+  await loginPage.loginButton.click();
+  await loginPage.expectLoginModalVisible();
+
+  // Close login modal
+  await loginPage.closeLogin();
+  await loginPage.expectLoginModalHidden();
+
+  });
+
+test('user can navigate to Home page', async ({ page }) => {
+  const loginPage = new LoginPage(page);
+
+  await loginPage.open();
+
+  await expect(page).toHaveURL('https://lab.becomeqa.com/');
+  await expect(page.getByText('Track your Travel')).toBeVisible();
+});
+
+test('Home page displays its main elements', async ({ page }) => {
+  const loginPage = new LoginPage(page);
+
+  await loginPage.open();
+
+  await expect(page.getByText('Track your Travel')).toBeVisible();
+  await expect(page.getByText('Welcome to QA Test Automation Laboratory')).toBeVisible();
+  await expect(page.getByText('Interactive Modal Windows')).toBeVisible();
+  await expect(page.getByText('Dynamic Data Tables')).toBeVisible();
+  await expect(page.getByText('Advanced Form Controls')).toBeVisible();
+  await expect(page.getByText('Professional Resources')).toBeVisible();
+});
+
+
+

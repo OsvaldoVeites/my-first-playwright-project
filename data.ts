@@ -25,6 +25,11 @@ export const testData = {
       username: 'wrong@email.com',
       password: 'wrongpassword',
       description: 'invalid username and password'
-    }
+    },
+    {
+  username: 'usuario.inexistente@test.com',
+  password: 'testpass123',
+  description: 'nonexistent user'
+    },
   ]
 };
